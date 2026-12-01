@@ -19,6 +19,10 @@ class ProductConcreteTouch extends AbstractProductTouch implements ProductConcre
      */
     public function touchProductConcrete($idProductConcrete)
     {
+        if (!$this->touchFacade->isTouchEnabled()) {
+            return;
+        }
+
         $this->getTransactionHandler()->handleTransaction(function () use ($idProductConcrete): void {
             $this->executeTouchProductConcreteTransaction($idProductConcrete);
         });
@@ -26,6 +30,10 @@ class ProductConcreteTouch extends AbstractProductTouch implements ProductConcre
 
     public function touchProductConcreteByTransfer(ProductConcreteTransfer $productConcreteTransfer): void
     {
+        if (!$this->touchFacade->isTouchEnabled()) {
+            return;
+        }
+
         $this->getTransactionHandler()->handleTransaction(function () use ($productConcreteTransfer): void {
             $this->executeTouchProductConcreteTransactionByTransfer($productConcreteTransfer);
         });

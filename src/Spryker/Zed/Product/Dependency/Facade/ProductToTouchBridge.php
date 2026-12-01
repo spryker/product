@@ -54,4 +54,14 @@ class ProductToTouchBridge implements ProductToTouchInterface
     {
         return $this->touchFacade->touchDeleted($itemType, $itemId);
     }
+
+    public function isTouchEnabled(): bool
+    {
+        /** @phpstan-ignore function.alreadyNarrowedType */
+        if (!method_exists($this->touchFacade, 'isTouchEnabled')) {
+            return true;
+        }
+
+        return $this->touchFacade->isTouchEnabled();
+    }
 }

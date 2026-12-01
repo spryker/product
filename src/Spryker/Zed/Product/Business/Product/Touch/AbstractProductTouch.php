@@ -78,6 +78,10 @@ abstract class AbstractProductTouch
      */
     public function touchProductAbstractActive($idProductAbstract)
     {
+        if (!$this->touchFacade->isTouchEnabled()) {
+            return;
+        }
+
         $this->getTransactionHandler()->handleTransaction(function () use ($idProductAbstract): void {
             $this->executeTouchProductAbstractActiveTransaction($idProductAbstract);
         });
@@ -90,6 +94,10 @@ abstract class AbstractProductTouch
      */
     public function touchProductAbstractInactive($idProductAbstract)
     {
+        if (!$this->touchFacade->isTouchEnabled()) {
+            return;
+        }
+
         $this->getTransactionHandler()->handleTransaction(function () use ($idProductAbstract): void {
             $this->executeTouchProductAbstractInactiveTransaction($idProductAbstract);
         });
@@ -102,6 +110,10 @@ abstract class AbstractProductTouch
      */
     public function touchProductAbstractDeleted($idProductAbstract)
     {
+        if (!$this->touchFacade->isTouchEnabled()) {
+            return;
+        }
+
         $this->getTransactionHandler()->handleTransaction(function () use ($idProductAbstract): void {
             $this->executeTouchProductAbstractDeletedTransaction($idProductAbstract);
         });

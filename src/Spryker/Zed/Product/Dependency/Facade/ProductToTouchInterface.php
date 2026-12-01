@@ -32,4 +32,6 @@ interface ProductToTouchInterface
      * @return bool
      */
     public function touchDeleted($itemType, $itemId);
+
+    public function isTouchEnabled(): bool;
 }

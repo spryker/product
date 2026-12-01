@@ -16,6 +16,10 @@ class ProductAbstractTouch extends AbstractProductTouch implements ProductAbstra
      */
     public function touchProductAbstract($idProductAbstract)
     {
+        if (!$this->touchFacade->isTouchEnabled()) {
+            return;
+        }
+
         $this->getTransactionHandler()->handleTransaction(function () use ($idProductAbstract): void {
             $this->executeTouchProductAbstractTransaction($idProductAbstract);
         });
